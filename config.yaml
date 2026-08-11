@@ -1,0 +1,64 @@
+# Public example defaults. Start with dry_run: true.
+# Set telegram.channel to the signal channel you want to follow (no @).
+
+telegram:
+  channel: YOUR_TELEGRAM_CHANNEL
+
+trade:
+  dry_run: true
+  sol_spend_pct: 0.30
+  sol_reserve: 0.05
+  slippage_bps: 1500
+  slippage_retry_bps: 2000
+  slippage_retry2_bps: 2500
+  slippage_hard_max_bps: 3500
+  priority_fee_sol: 0.001
+  priority_fee_multiplier: 1.5
+  replacement_fee_multiplier: 1.25
+  priority_fee_hard_max_sol: 0.025
+  confirm_timeout_seconds: 4
+  confirm_poll_interval: 0.08
+  buy_balance_poll_interval: 0.4
+  rpc_max_rps: 25
+  skip_preflight: true
+  skip_mint_verify_for_pump: true
+  assume_zero_token_balance_on_pump_buy: true
+
+monitor:
+  poll_interval_seconds: 0.75
+  mark_cache_ttl_seconds: 1.5
+  mark_near_threshold_pp: 5.0
+  pump_fee_bps: 100
+  mark_entry_use_wallet_cost: false
+  empty_balance_confirm_reads: 3
+  positions_path: data/positions.json
+  trades_path: data/trades.jsonl
+
+trade_filters:
+  ignore_existing_positions: true
+  max_concurrent_positions: 1
+  entry_cooldown_seconds: 900
+  require_pump_suffix: true
+  max_signal_age_seconds: 60
+
+exits:
+  max_hold_hours: 12
+  take_profit:
+    - { pct: 35, sell_remainder_pct: 100 }
+  stop_loss:
+    - { pct: 35, sell_remainder_pct: 100 }
+  trail:
+    enabled: false
+    arm_pct: 25
+    lock_pct: 0
+    drawdown_pct: 18
+  giveback:
+    enabled: false
+    min_peak_pct: 12
+    min_age_seconds: 360
+    exit_below_pct: 5
+
+apis:
+  pumpportal_trade_local: https://pumpportal.fun/api/trade-local
+  jupiter_quote: https://lite-api.jup.ag/swap/v1/quote
+  jupiter_swap: https://lite-api.jup.ag/swap/v1/swap
